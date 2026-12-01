@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { header as copy, practitioner, siteNav } from "@/lib/siteData";
 import CurrencyToggle from "@/components/CurrencyToggle";
-import { PsiBadge } from "@/components/ui/Ornaments";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 export default function GlobalHeader() {
   const pathname = usePathname();
@@ -21,12 +21,13 @@ export default function GlobalHeader() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-line/70 bg-cream/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:px-8">
-          <Link href="/" className="flex items-center gap-3" aria-label={`${practitioner.shortName} — home`}>
-            <PsiBadge className="h-9 w-9 shrink-0 text-sage-deep" />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:gap-6 sm:px-6 lg:px-8">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label={`${practitioner.shortName} — home`}>
+            <BrandLogo fallbackClassName="h-9 w-9 shrink-0 text-sage-deep" />
+            <span aria-hidden="true" className="h-9 w-px bg-line" />
             <span className="flex flex-col leading-tight">
-              <span className="font-display text-xl text-ink">{practitioner.logoName}</span>
-              <span className="text-[0.6rem] uppercase tracking-[0.24em] text-muted">
+              <span className="font-display text-lg text-ink sm:text-xl">{practitioner.logoName}</span>
+              <span className="hidden text-[0.6rem] uppercase tracking-[0.24em] text-muted sm:block">
                 {practitioner.logoCredential}
               </span>
             </span>
@@ -61,7 +62,7 @@ export default function GlobalHeader() {
 
           <button
             type="button"
-            className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink transition hover:border-sage-deep/50 hover:bg-sage-mist lg:hidden"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink transition hover:border-sage-deep/50 hover:bg-sage-mist lg:hidden"
             onClick={toggle}
             aria-expanded={open}
             aria-controls="mobile-nav"

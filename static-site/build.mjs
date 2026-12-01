@@ -388,13 +388,17 @@ for (const cover of ["abc-of-marriage.jpg", "love-intentionally.jpg", "lauretta-
   }
 }
 
-// Package flyers
-if (existsSync(path.join(ROOT, "public", "packages"))) {
-  await copyDir(path.join(ROOT, "public", "packages"), path.join(DIST, "packages"));
+// Package flyers and logos
+for (const dir of ["packages", "brand"]) {
+  if (existsSync(path.join(ROOT, "public", dir))) {
+    await copyDir(path.join(ROOT, "public", dir), path.join(DIST, dir));
+  }
 }
 
 // Favicon
-await copyFile(path.join(ROOT, "src", "app", "icon.svg"), path.join(DIST, "favicon.svg"));
+await copyFile(path.join(ROOT, "src", "app", "icon.png"), path.join(DIST, "favicon.png"));
+await copyFile(path.join(ROOT, "src", "app", "favicon.ico"), path.join(DIST, "favicon.ico"));
+await copyFile(path.join(ROOT, "src", "app", "apple-icon.png"), path.join(DIST, "apple-touch-icon.png"));
 
 // robots.txt + sitemap.xml — ORIGIN is defined in template.mjs
 await writeFile(path.join(DIST, "robots.txt"), `User-Agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`, "utf8");

@@ -7,6 +7,7 @@ import {
 } from "@/lib/siteData";
 import { LeafBranch, PsiBadge } from "@/components/ui/Ornaments";
 import Rich from "@/components/ui/Rich";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 const columns = [
   { heading: copy.workHeading, items: footerSections.work },
@@ -22,8 +23,9 @@ export default function Footer() {
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-[1.1fr_1.6fr] lg:px-8 lg:py-20">
         <div className="space-y-5">
-          <div className="flex items-center gap-3">
-            <PsiBadge className="h-10 w-10 text-sage-soft" />
+          <div className="flex items-center gap-4">
+            <BrandLogo onDark fallbackClassName="h-10 w-10 text-sage-soft" />
+            <span aria-hidden="true" className="h-10 w-px bg-white/20" />
             <span className="font-display text-2xl text-white">{practitioner.logoName}</span>
           </div>
           <p className="text-sm leading-7 text-sage-soft/85">{copy.tagline}</p>

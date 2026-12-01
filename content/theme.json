@@ -18,9 +18,10 @@
     "body": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
   },
   "logo": {
-    "image": null,
+    "image": "/brand/activator-coaching-academy.png",
+    "lightImage": "/brand/activator-coaching-academy-light.png",
     "height": 44,
-    "alt": ""
+    "alt": "Activator Coaching Academy"
   },
   "favicon": null
 }
