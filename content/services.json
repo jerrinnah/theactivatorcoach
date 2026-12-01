@@ -26,8 +26,9 @@
       ],
       "fees": [
         {
-          "label": "Per session (50 minutes)",
-          "amount": "individualSession"
+          "label": "3-session package",
+          "amount": "individualPackage",
+          "note": "Package price, paid in Naira through Selar."
         }
       ],
       "ctaLabel": "Book an Introductory Call",
@@ -60,8 +61,9 @@
       ],
       "fees": [
         {
-          "label": "Per session (80 minutes)",
-          "amount": "couplesSession"
+          "label": "3-session package (virtual)",
+          "amount": "couplesPackage",
+          "note": "Package price, paid in Naira through Selar."
         }
       ],
       "ctaLabel": "Book an Introductory Call",
@@ -89,13 +91,15 @@
         "Love matters, but so do the conversations that shape married life."
       ],
       "format": [
-        "5 sessions",
+        "5 sessions + 1 free session",
+        "SYMBIS assessment",
         "For both partners"
       ],
       "fees": [
         {
-          "label": "Five-session programme",
-          "amount": "beforeYouMarry"
+          "label": "5 sessions + 1 free session",
+          "amount": "beforeYouMarry",
+          "note": "Package price, paid in Naira through Selar."
         }
       ],
       "ctaLabel": "Book an Introductory Call",

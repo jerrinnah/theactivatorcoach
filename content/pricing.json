@@ -19,20 +19,14 @@
     }
   },
   "priceBook": {
-    "individualSession": {
-      "NGN": 155000,
-      "GBP": 90,
-      "USD": 115
+    "individualPackage": {
+      "NGN": 300000
     },
-    "couplesSession": {
-      "NGN": 220000,
-      "GBP": 130,
-      "USD": 165
+    "couplesPackage": {
+      "NGN": 350000
     },
     "beforeYouMarry": {
-      "NGN": 920000,
-      "GBP": 540,
-      "USD": 690
+      "NGN": 550000
     },
     "annualReview": {
       "NGN": 460000,

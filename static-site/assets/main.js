@@ -51,7 +51,11 @@
 
     document.querySelectorAll("[data-price]").forEach(function (node) {
       var entry = book[node.getAttribute("data-price")];
-      if (entry) node.textContent = formatMoney(entry[currency], currency);
+      if (!entry) return;
+      // Naira-only fees (Selar packages) stay in Naira whatever the toggle says.
+      node.textContent = entry[currency] === undefined
+        ? formatMoney(entry.NGN, "NGN")
+        : formatMoney(entry[currency], currency);
     });
 
     document.querySelectorAll("[data-currency]").forEach(function (btn) {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -21,6 +22,16 @@ export function PackageCard({ pkg, heading: Heading = "h3" }: { pkg: BookablePac
   const booking = bookingLink(pkg);
   return (
     <article className="flex flex-col rounded-4xl border border-line bg-white p-8">
+      {pkg.image ? (
+        <Image
+          src={pkg.image}
+          alt={pkg.imageAlt ?? ""}
+          width={1200}
+          height={1200}
+          sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw"
+          className="mb-8 aspect-square w-full rounded-3xl object-cover"
+        />
+      ) : null}
       <p className="eyebrow">{pkg.audience}</p>
       <Heading className="mt-4 font-display text-[1.75rem] leading-tight text-ink">{pkg.name}</Heading>
       <p className="mt-4 text-[0.9375rem] leading-7 text-muted">{pkg.summary}</p>
@@ -77,6 +88,16 @@ export function ServicePackagePanel({ pkg }: { pkg: BookablePackage }) {
   const booking = bookingLink(pkg);
   return (
     <div className="mt-6 rounded-3xl bg-sage-mist p-6">
+      {pkg.image ? (
+        <Image
+          src={pkg.image}
+          alt={pkg.imageAlt ?? ""}
+          width={1200}
+          height={1200}
+          sizes="(min-width: 1024px) 24rem, 90vw"
+          className="mb-5 aspect-square w-full rounded-2xl object-cover"
+        />
+      ) : null}
       <p className="text-xs uppercase tracking-[0.16em] text-sage-deep">{copy.servicePanelEyebrow}</p>
       <p className="mt-2 font-display text-2xl text-ink">{pkg.name}</p>
       <p className="mt-1 text-sm text-muted">{pkg.includes.join(" · ")}</p>
