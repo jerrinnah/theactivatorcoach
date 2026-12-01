@@ -388,6 +388,11 @@ for (const cover of ["abc-of-marriage.jpg", "love-intentionally.jpg", "lauretta-
   }
 }
 
+// Package flyers
+if (existsSync(path.join(ROOT, "public", "packages"))) {
+  await copyDir(path.join(ROOT, "public", "packages"), path.join(DIST, "packages"));
+}
+
 // Favicon
 await copyFile(path.join(ROOT, "src", "app", "icon.svg"), path.join(DIST, "favicon.svg"));
 

@@ -17,6 +17,9 @@ export interface BookablePackage {
   checkoutUrl: string | null;
   /** The service page this package belongs to, if any. */
   servicePath: string | null;
+  /** The package flyer (square), shown on its card and service page. */
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface PackagesContent {

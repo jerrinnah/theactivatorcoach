@@ -8,7 +8,11 @@ export type Currency = (typeof currencies)[number];
 export const currencyMeta: Record<Currency, { symbol: string; label: string }> =
   pricing.currencyMeta;
 
-export type Money = Record<Currency, number>;
+/**
+ * Every fee has a Naira amount. Pounds and Dollars are optional: package fees
+ * paid in Naira through Selar leave them out and always show in Naira.
+ */
+export type Money = { NGN: number } & Partial<Record<Exclude<Currency, "NGN">, number>>;
 
 export const priceBook: Record<string, Money> = pricing.priceBook;
 
@@ -20,7 +24,9 @@ export function formatMoney(amount: number, currency: Currency): string {
 }
 
 export function formatPrice(key: PriceKey, currency: Currency): string {
-  return formatMoney(priceBook[key][currency], currency);
+  const fee = priceBook[key];
+  const amount = fee[currency];
+  return amount === undefined ? formatMoney(fee.NGN, "NGN") : formatMoney(amount, currency);
 }
 
 const STORAGE_KEY = "activator-currency";

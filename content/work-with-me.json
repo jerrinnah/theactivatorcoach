@@ -36,21 +36,21 @@
       {
         "service": "Individual Therapy",
         "href": "/individual-therapy",
-        "length": "50 minutes per session",
-        "price": "individualSession",
+        "length": "3 sessions, 50 minutes each",
+        "price": "individualPackage",
         "pricePrefix": ""
       },
       {
         "service": "Couples Therapy",
         "href": "/couples-therapy",
-        "length": "80 minutes per session",
-        "price": "couplesSession",
+        "length": "3 virtual sessions, 80 minutes each",
+        "price": "couplesPackage",
         "pricePrefix": ""
       },
       {
         "service": "Before You Marry",
         "href": "/before-you-marry",
-        "length": "Five-session programme",
+        "length": "5 sessions + 1 free session",
         "price": "beforeYouMarry",
         "pricePrefix": ""
       },
@@ -76,7 +76,7 @@
         "pricePrefix": "From"
       }
     ],
-    "currencyNote": "Fees are displayed in the currency selected on the website. Please confirm the applicable currency and final fee before booking.",
+    "currencyNote": "Fees are displayed in the currency selected on the website. Individual Therapy, Couples Therapy and Before You Marry are packages paid in Naira through Selar, so they always show in Naira. Please confirm the applicable currency and final fee before booking.",
     "notes": [
       "A limited number of reduced-fee places may be available. If cost is a significant barrier, you are welcome to mention this during your introductory call."
     ]
