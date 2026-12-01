@@ -148,17 +148,16 @@ export function sectionHeading({ eyebrow, title, intro, align = "left", as = "h2
 
 /** Photography slot — mirrors PortraitFrame.tsx, including the placeholder. */
 /**
- * The logo. An uploaded image replaces both the psi mark and the wordmark —
- * a custom logo almost always contains the name already, so keeping the text
- * beside it reads as a duplicate. Falls back to the built-in mark when no
- * image is set, which is the state the site shipped in.
+ * The Activator Coaching Academy logo, shown beside the practitioner's name.
+ * `onDark` picks the white-lettered version for the footer. Falls back to the
+ * built-in psi mark when no logo image is set.
  */
-export function logoMark(cls = "h-9 w-9") {
-  const img = theme.logo?.image;
+export function logoMark(cls = "h-9 w-9", { onDark = false } = {}) {
+  const img = (onDark && theme.logo?.lightImage) || theme.logo?.image;
   if (!img) return psiBadge(cls);
   const h = theme.logo?.height ?? 44;
   const alt = theme.logo?.alt || practitioner.logoName;
-  return `<img src="${esc(img)}" alt="${esc(alt)}" style="height:${Number(h)}px" class="w-auto shrink-0"/>`;
+  return `<img src="${esc(img)}" alt="${esc(alt)}" width="${Math.round(h * 236 / 199)}" height="${Number(h)}" style="height:${Number(h)}px" class="w-auto shrink-0"/>`;
 }
 
 export function portrait({ src = null, alt, aspect = "aspect-[4/5]", label = "Portrait", extra = "" }) {
@@ -224,13 +223,14 @@ function header(current) {
   const isActive = (href) => current === href || (href !== "/" && current.startsWith(href));
   return `
 <header class="sticky top-0 z-50 border-b border-line/70 bg-cream/85 backdrop-blur-xl">
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:px-8">
-    <a href="/" class="flex items-center gap-3" aria-label="${esc(practitioner.shortName)} — home">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:gap-6 sm:px-6 lg:px-8">
+    <a href="/" class="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="${esc(practitioner.shortName)} — home">
       ${logoMark("h-9 w-9 shrink-0 text-sage-deep")}
-      ${theme.logo?.image ? "" : `<span class="flex flex-col leading-tight">
-        <span class="font-display text-xl text-ink">${esc(practitioner.logoName)}</span>
-        <span class="text-[0.6rem] uppercase tracking-[0.24em] text-muted">${esc(practitioner.logoCredential)}</span>
-      </span>`}
+      <span aria-hidden="true" class="h-9 w-px bg-line"></span>
+      <span class="flex flex-col leading-tight">
+        <span class="font-display text-lg text-ink sm:text-xl">${esc(practitioner.logoName)}</span>
+        <span class="hidden text-[0.6rem] uppercase tracking-[0.24em] text-muted sm:block">${esc(practitioner.logoCredential)}</span>
+      </span>
     </a>
     <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary">
       ${siteNav
@@ -249,7 +249,7 @@ function header(current) {
       <a href="/contact" class="rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-sage-dark shadow-sm shadow-sage-deep/20 transition hover:bg-sage-dark hover:text-white">${esc(headerCopy.ctaLabel)}</a>
     </div>
     <button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav"
-      class="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink transition hover:border-sage-deep/50 hover:bg-sage-mist lg:hidden">
+      class="inline-flex shrink-0 items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-ink transition hover:border-sage-deep/50 hover:bg-sage-mist lg:hidden">
       <span data-menu-label>${esc(headerCopy.menuLabel)}</span><span aria-hidden="true" class="text-xs" data-menu-icon>☰</span>
     </button>
   </div>
@@ -288,7 +288,7 @@ function footer() {
   <div class="pointer-events-none absolute -right-10 top-1/4 hidden lg:block" aria-hidden="true">${psiBadge("h-64 w-64 text-white/[0.05]")}</div>
   <div class="relative mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-[1.1fr_1.6fr] lg:px-8 lg:py-20">
     <div class="space-y-5">
-      <div class="flex items-center gap-3">${logoMark("h-10 w-10 text-sage-soft")}${theme.logo?.image ? "" : `<span class="font-display text-2xl text-white">${esc(practitioner.logoName)}</span>`}</div>
+      <div class="flex items-center gap-4">${logoMark("h-10 w-10 text-sage-soft", { onDark: true })}<span aria-hidden="true" class="h-10 w-px bg-white/20"></span><span class="font-display text-2xl text-white">${esc(practitioner.logoName)}</span></div>
       <p class="text-sm leading-7 text-sage-soft/85">${esc(footerCopy.tagline)}</p>
       <p class="text-sm leading-7 text-sage-soft/85">${esc(practitioner.fullName)} — ${rich(footerCopy.bio)}</p>
       <div class="space-y-1.5 text-sm text-sage-soft/75"><p>${esc(contactDetails.reach)}</p><p>${esc(contactDetails.location)}</p></div>
@@ -322,7 +322,7 @@ function footer() {
 export function layout({ path, title, description, body, extraHead = "", bodyScripts = "", canonical = true }) {
   const fullTitle = path === "/" ? title : `${title} | ${practitioner.shortName}`;
   const canonicalUrl = path === "/" ? `${ORIGIN}/` : `${ORIGIN}${path}`;
-  const faviconHref = theme.favicon || "/favicon.svg";
+  const faviconHref = theme.favicon || "/favicon.png";
   return `<!doctype html>
 <html lang="en" class="h-full">
 <head>
@@ -336,6 +336,7 @@ ${canonical ? `<link rel="canonical" href="${esc(canonicalUrl)}"/>\n` : ""}<meta
 <meta property="og:site_name" content="${esc(practitioner.shortName)}"/>
 <meta property="og:url" content="${esc(canonicalUrl)}"/>
 <link rel="icon" href="${esc(faviconHref)}"${faviconHref.endsWith(".svg") ? ' type="image/svg+xml"' : ""}/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="stylesheet" href="/assets/styles.css"/>
 <link rel="stylesheet" href="/assets/site.css"/>
 <link rel="stylesheet" href="/assets/theme.css"/>
